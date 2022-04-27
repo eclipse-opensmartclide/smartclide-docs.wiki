@@ -1,0 +1,11 @@
+The performance test generator is a plugin for the Theia IDE that allows developers generate performance tests and integrate them into the GitlabCI pipeline, so that they can be run periodically and frequently.
+
+Following the idea of fostering best and modern practices, the plugin foster an "API first" approach for services. It takes an existing API descriptor, written following the OpenAPI standard, and creates a base test suite composed of at least one test case per endpoint described in the document. The tests are generated in plain JavaScript, in an attempt to ease the development, and tied to the performance testing tool called "[K6](https://k6.io)".
+
+The functionality is invoked from the Command Palette, by simply searching for "performance". The complete label of the functionality is "SmartCLIDE: Generate performance test script...". It will search the workspace for files with extensions JSON or YAML, so that the user can choose easily which file to use for the test generation. 
+
+Next the user will have to provide a desired output folder for the test file.
+
+Finally, the user will be given the option to add a default configuration for adding a performance test stage to an existing GitlabCI pipeline descriptor file.
+
+The tool will generate a single test file with all the test cases needed to test the API, as per the descriptor document. However, it is important to note that the generated test is nothing more than a simple guess of what values the method in the API could take. So it is needed that the developer modify, correct and adapt the test cases in order for them to be actually correct and usable. In the same way, the configuration generated for Gitlab might need to be adjusted to the needs of the testing.
